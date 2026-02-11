@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio – Matenin Aude Coulibaly | Noëlle Déco</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #ffffff;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 0.5px;
+    }
+
+    /* NAVIGATION */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      padding: 15px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    nav a {
+      color: #c46887;
+      text-decoration: none;
+      font-weight: 500;
+      margin: 0 15px;
+      transition: 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #f8bbd9;
+    }
+
+    /* HEADER HERO LUXE */
+    header {
+      height: 100vh;
+      background: linear-gradient(135deg, #f8bbd9, #fce4ec);
+      color: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      margin-top: 70px; /* Pour compenser la nav fixe */
+    }
+
+    header .hero {
+      max-width: 800px;
+      animation: fadeUp 1.5s ease forwards;
+      opacity: 0;
+    }
+
+    header h1 {
+      font-size: 3.5rem;
+      margin-bottom: 15px;
+      color: #a75872;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.95;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      background: #d26b8d;
+      color: white;
+      padding: 12px 26px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: #f8bbd9;
+      color: #dc4678;
+      transform: translateY(-2px);
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 80px 10%;
+      background: white;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 2.4rem;
+      color: #e0608b;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #777;
+      font-size: 0.95rem;
+    }
+
+    /* A PROPOS */
+    .about {
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+      font-size: 1.05rem;
+      color: #555;
+    }
+
+    /* COMPETENCES */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .skill-card {
+      background: #fce4ec;
+      border-radius: 18px;
+      padding: 25px;
+      text-align: center;
+      transition: 0.4s ease;
+      border: 1px solid #f8bbd9;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 40px rgba(233, 30, 99, 0.15);
+    }
+
+    /* EDUCATION */
+    .education {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .edu-item {
+      background: #fce4ec;
+      border-radius: 18px;
+      padding: 25px;
+      text-align: center;
+      transition: 0.4s ease;
+      border: 1px solid #f8bbd9;
+    }
+
+    .edu-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 40px rgba(233, 30, 99, 0.15);
+    }
+
+    /* EXPERIENCE */
+    .experience {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .exp-item {
+      background: #fce4ec;
+      border-radius: 18px;
+      padding: 25px;
+      transition: 0.4s ease;
+      border: 1px solid #f8bbd9;
+    }
+
+    .exp-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 40px rgba(233, 30, 99, 0.15);
+    }
+
+    .exp-item h3 {
+      color: #d25f85;
+      margin-bottom: 10px;
+    }
+
+    .exp-item ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .exp-item li {
+      margin-bottom: 8px;
+      color: #555;
+    }
+
+    /* LANGUES */
+    .languages {
+      text-align: center;
+      background: #fce4ec;
+      border-radius: 18px;
+      padding: 25px;
+      margin: auto;
+      max-width: 600px;
+    }
+
+    /* PORTFOLIO */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 20px;
+      position: relative;
+    }
+
+    .gallery-item img,
+    .gallery-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.4s ease;
+      display: block;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* CONTACT */
+    .contact {
+      text-align: center;
+      background: linear-gradient(135deg, #f8bbd9, #fce4ec);
+      color: #333;
+      border-radius: 25px;
+      padding: 60px 20px;
+    }
+
+    .contact h2 {
+      margin-bottom: 15px;
+      color: #e48fb1;
+    }
+
+    .contact p {
+      margin-bottom: 25px;
+      opacity: 0.9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      color: #888;
+      background: #fce4ec;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.4rem;
+      }
+
+      section {
+        padding: 60px 6%;
+      }
+
+      nav {
+        padding: 10px 5%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div><strong>Noëlle Déco</strong></div>
+    <div>
+      <a href="#about">À propos</a>
+      <a href="#skills">Compétences</a>
+      <a href="#education">Éducation</a>
+      <a href="#experience">Expérience</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header>
+    <div class="hero">
+      <h1>Matenin Aude Coulibaly</h1>
+      <p>Assistante en décoration événementielle chez <strong>Noëlle Déco</strong>. Passionnée par l’élégance, le détail et la création d’ambiances uniques pour chaque événement.</p>
+      <a href="#portfolio" class="btn">Voir le portfolio</a>
+    </div>
+  </header>
+
+  <!-- A PROPOS -->
+  <section id="about">
+    <div class="section-title">
+      <h2>À propos</h2>
+      <p>Découvrir son univers créatif</p>
+    </div>
+
+    <div class="about">
+      <p>
+        Matenin Aude Coulibaly accompagne l’entreprise <strong>Noëlle Déco</strong> dans la conception et la réalisation de décorations événementielles raffinées : mariages, anniversaires, cérémonies privées et événements professionnels.
+        <br><br>
+        Assistante décoratrice avec une expérience concrète en organisation et mise en place d’événements (mariages, cérémonies, événements privés). Habituée à travailler sur le terrain, à coordonner les prestataires et à assurer l’installation logistique des décors. Organisée, réactive et dotée d’un bon sens esthétique, elle souhaite contribuer à la réussite de projets décoratifs en apportant rigueur, créativité et efficacité opérationnelle.
+      </p>
+    </div>
+  </section>
+
+  <!-- COMPETENCES -->
+  <section id="skills" style="background:#fce4ec;">
+    <div class="section-title">
+      <h2>Compétences</h2>
+      <p>Un savoir‑faire au service de l’émotion</p>
+    </div>
+
+    <div class="skills">
+      <div class="skill-card">Mise en scène et agencement d’espace</div>
+      <div class="skill-card">Gestion et Coordination logistique</div>
+      <div class="skill-card">Sens de l’esthétique et harmonie des couleurs</div>
+      <div class="skill-card">Gestion des prestataires</div>
+      <div class="skill-card">Organisation terrain</div>
+      <div class="skill-card">Respect des délais</div>
+      <div class="skill-card">Gestion d’agenda et planification</div>
+      <div class="skill-card">Travail en équipe</div>
+      <div class="skill-card">Gestion du stress</div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-title">
+      <h2>Éducation</h2>
+      <p>Formation académique et certifications</p>
+    </div>
+
+    <div class="education">
+      <div class="edu-item">
+        <h3>Institut Universitaire d’Abidjan</h3>
+        <p>Licence en science politique (2020 - 2024)</p>
+      </div>
+      <div class="edu-item">
+        <h3>Pensionnat Méthodiste de Filles d’Anyama</h3>
+        <p>Baccalauréat A1 (2019 - 2020)</p>
+      </div>
+      <div class="edu-item">
+        <h3>Hope Life Institute</h3>
+        <p>Certificat de langue : Anglais (2025)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE PROFESSIONNELLE -->
+  <section id="experience" style="background:#fce4ec;">
+    <div class="section-title">
+      <h2>Expérience professionnelle</h2>
+      <p>Un parcours riche en événements et coordination</p>
+    </div>
+
+    <div class="experience">
+      <div class="exp-item">
+        <h3>Noëlle Déco - Assistante décoratrice (2020 - Février 2023, Abidjan)</h3>
+        <ul>
+          <li>Participation à la conception et à la mise en place de décors pour mariages et événements</li>
+          <li>Préparation du matériel décoratif et organisation logistique des installations</li>
+          <li>Installation et désinstallation des éléments décoratifs sur site</li>
+          <li>Coordination avec prestataires (traiteurs, techniciens...)</li>
+          <li>Veille au respect du thème, des couleurs et de l’harmonie visuelle</li>
+          <li>Valorisation des réalisations sur les réseaux sociaux</li>
+        </ul>
+      </div>
+      <div class="exp-item">
+        <h3>KLAMAN AGENCY - Hôtesse événementielle (Janvier 2022 - Mai 2023, Abidjan)</h3>
+        <ul>
+          <li>Accueil et orientation du public lors d’événements</li>
+          <li>Gestion des flux de visiteurs et assistance aux invités</li>
+          <li>Représentation professionnelle des marques partenaires</li>
+          <li>Renforcement de la visibilité des marques auprès du public</li>
+        </ul>
+      </div>
+      <div class="exp-item">
+        <h3>CRAZY GADGET - Assistante vente & digital (Juin 2023 - Août 2023, Abidjan)</h3>
+        <ul>
+          <li>Accueil, information et orientation des clients en magasin et en ligne</li>
+          <li>Gestion des demandes clients en magasin et en ligne</li>
+          <li>Participation à l’organisation des activités</li>
+          <li>Participation à la communication digitale et à la relation client en ligne</li>
+        </ul>
+      </div>
+      <div class="exp-item">
+        <h3>CONCENTRIX - Conseillère client (Mars 2024 - Décembre 2024, Abidjan)</h3>
+        <ul>
+          <li>Gestion quotidienne de 100+ demandes clients</li>
+          <li>Suivi rigoureux des dossiers via outils CRM</li>
+          <li>Communication claire, professionnelle et empathique</li>
+          <li>Traitement des réclamations</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGUES -->
+  <section id="languages">
+    <div class="section-title">
+      <h2>Langues</h2>
+      <p>Compétences linguistiques</p>
+    </div>
+
+    <div class="languages">
+      <p><strong>Français :</strong> Natif</p>
+      <p><strong>Anglais :</strong> Intermédiaire (B2)</p>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="section-title">
+      <h2>Réalisations</h2>
+      <p>Quelques événements décorés avec élégance</p>
+    </div>
+
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="/img/IMG-20260211-WA0034 (1).jpg" alt="Décoration mariage" />
+      </div>
+
+      <div class="gallery-item">
+        <img src="/img/imagemarriage.jpg" alt="Table décorée" />
+      </div>
+
+      <div class="gallery-item">
+        <video controls>
+          <source src="/img/21986595c2e308b3a7080e60e622d74d.mp4" type="video/mp4">
+        </video>
+      </div>
+<div class="gallery-item">
+        <video controls>
+          <source src="/img/VID-20260211-WA0045.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="gallery-item">
+        <video controls>
+          <source src="/img/VID-20260211-WA0050.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="gallery-item">
+        <img src="/img/IMG-20260211-WA0034 (1).jpg" alt="Décoration événement" />
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact">
+      <h2>Contact</h2>
+      <p>Pour toute collaboration ou demande de décoration événementielle.</p>
+      <a href="https://wa.me/+2250711461194?text=Bonjour Matenin Aude, je souhaite  réserver vos services" 
+   target="_blank" 
+   class="btn">
+   Contact WhatsApp
+</a>
+      <p><strong>Email :</strong> mateninaude2003@gmail.com</p>
+    
+    </div>
+  </section>
+
+  <footer>
+    © 2026 – Portfolio
